@@ -1,0 +1,65 @@
+mutation SeedDatabase @transaction @auth(level: NO_ACCESS) {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "Demo Student 1",
+      email: "demostudent1@example.com",
+      userType: "student"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "Demo Tutor 1",
+      email: "demotutor1@example.com",
+      userType: "tutor"
+    }
+  ])
+  tutorProfile_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      bio: "Experienced tutor",
+      hourlyRate: 25.0
+    }
+  ])
+  subject_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440003",
+      name: "Mathematics"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440004",
+      name: "Science"
+    }
+  ])
+  tutorSubject_insertMany(data: [
+    {
+      tutorProfileId: "650e8400-e29b-41d4-a716-446655440002",
+      subjectId: "750e8400-e29b-41d4-a716-446655440003"
+    },
+    {
+      tutorProfileId: "650e8400-e29b-41d4-a716-446655440002",
+      subjectId: "750e8400-e29b-41d4-a716-446655440004"
+    }
+  ])
+  session_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440005",
+      studentId: "550e8400-e29b-41d4-a716-446655440000",
+      tutorProfileId: "650e8400-e29b-41d4-a716-446655440002",
+      startTime: "2024-01-22T14:00:00Z",
+      endTime: "2024-01-22T15:00:00Z",
+      status: "completed"
+    }
+  ])
+  review_insertMany(data: [
+    {
+      sessionId: "850e8400-e29b-41d4-a716-446655440005",
+      studentId: "550e8400-e29b-41d4-a716-446655440000",
+      tutorProfileId: "650e8400-e29b-41d4-a716-446655440002",
+      anonymous: false,
+      createdAt: "2024-01-22T15:15:00Z",
+      rating: 5,
+      reviewText: "Great session!"
+    }
+  ])
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | NextGrade</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<h2>Create Account</h2>
+
+<form id="registerForm">
+  <div class="input-with-icon">
+    <input type="text" id="fullName" placeholder="Full Name" required aria-describedby="fullNameError" />
+    <span id="fullNameIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="fullNameError" class="field-error" role="alert" aria-live="polite"></div>
+  <br>
+  <div class="input-with-icon">
+    <input type="text" id="displayName" placeholder="Display Name (optional)" aria-describedby="displayNameError" />
+    <span id="displayNameIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="displayNameError" class="field-error" role="alert" aria-live="polite"></div>
+  <br>
+  <div class="input-with-icon">
+    <input type="email" id="email" placeholder="Email" required aria-describedby="emailError" />
+    <span id="emailIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="emailError" class="field-error" role="alert" aria-live="polite"></div>
+  <br>
+  <div class="input-with-icon">
+    <input type="password" id="password" placeholder="Password" required aria-describedby="passwordError" />
+    <span id="passwordIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="passwordError" class="field-error" role="alert" aria-live="polite"></div>
+  <br>
+  <div class="input-with-icon">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required aria-describedby="confirmPasswordError" />
+    <span id="confirmPasswordIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="confirmPasswordError" class="field-error" role="alert" aria-live="polite"></div>
+  <br>
+  <button type="submit" class="btn" id="registerBtn" aria-busy="false">
+    <span id="registerBtnText">Register</span>
+    <span id="registerBtnSpinner" class="sr-only" aria-hidden="true"></span>
+  </button>
+</form>
+<script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "nextgrade-ng",
+    "Education": "nextgrade-ng"
+  },
+  "targets": {},
+  "etags": {}
+}

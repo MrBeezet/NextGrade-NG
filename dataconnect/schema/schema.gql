@@ -1,0 +1,46 @@
+type User @table {
+  displayName: String!
+  email: String!
+  userType: String!
+  photoUrl: String
+  bio: String
+  createdAt: Timestamp
+}
+
+type Subject @table {
+  name: String!
+  description: String
+}
+
+type TutorProfile @table {
+  user: User!
+  hourlyRate: Float!
+  bio: String!
+  experience: String
+  qualifications: String
+}
+
+type TutorSubject @table(key: ["tutorProfile", "subject"]) {
+  tutorProfile: TutorProfile!
+  subject: Subject!
+}
+
+type Session @table {
+  student: User!
+  tutorProfile: TutorProfile!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  status: String!
+  notes: String
+  actualDuration: Int
+}
+
+type Review @table {
+  session: Session!
+  student: User!
+  tutorProfile: TutorProfile!
+  rating: Int!
+  reviewText: String!
+  createdAt: Timestamp!
+  anonymous: Boolean
+}

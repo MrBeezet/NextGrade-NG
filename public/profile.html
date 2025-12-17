@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile | NextGrade NG</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<h2 style="text-align:center; margin-top:30px;">Your Profile</h2>
+
+<form id="profileForm" style="max-width:500px;margin:20px auto;">
+  <label>Full Name</label>
+  <div class="input-with-icon">
+    <input type="text" id="profileFullName" placeholder="Full Name" required />
+    <span id="profileFullNameIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="profileFullNameError" class="field-error" role="alert" aria-live="polite"></div>
+
+  <label>Display Name</label>
+  <div class="input-with-icon">
+    <input type="text" id="profileDisplayName" placeholder="Display Name (optional)" />
+    <span id="profileDisplayNameIcon" class="icon" aria-hidden="true"></span>
+  </div>
+  <div id="profileDisplayNameError" class="field-error" role="alert" aria-live="polite"></div>
+
+  <label>Email</label>
+  <input type="email" id="profileEmail" readonly />
+  <div id="profileEmailInfo" class="field-success" aria-live="polite"></div>
+
+  <button class="btn" id="saveProfileBtn" aria-busy="false"><span id="saveProfileBtnText">Save</span><span id="saveProfileBtnSpinner" class="sr-only"></span></button>
+  <button class="btn outline" id="resendVerifyBtn">Resend Verification</button>
+
+</form>
+
+<script type="module" src="assets/js/profile.js"></script>
+</body>
+</html>

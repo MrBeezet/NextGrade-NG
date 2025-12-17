@@ -1,0 +1,25 @@
+mutation CreateTutorProfile($userId: UUID!, $bio: String!, $hourlyRate: Float!) @auth(level: USER) {
+  tutorProfile_insert(data: {userId: $userId, bio: $bio, hourlyRate: $hourlyRate})
+}
+
+query GetTutorProfileByUserId($userId: UUID!) @auth(level: USER) {
+  tutorProfiles(where: {userId: {eq: $userId}}) {
+    id
+    bio
+    experience
+    hourlyRate
+    qualifications
+  }
+}
+
+mutation UpdateUserBio($id: UUID!, $bio: String!) @auth(level: USER) {
+  user_update(id: $id, data: {bio: $bio})
+}
+
+query ListSubjects @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  subjects {
+    id
+    name
+    description
+  }
+}

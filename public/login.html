@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | NextGrade</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<h2>Login</h2>
+
+<form id="loginForm">
+  <input type="email" id="loginEmail" placeholder="Email" required>
+  <div id="loginEmailError" class="field-error"></div>
+  <br>
+  <input type="password" id="loginPassword" placeholder="Password" required>
+  <div id="loginPasswordError" class="field-error"></div>
+  <br>
+  <button type="submit" class="btn" id="loginBtn" aria-busy="false">
+    <span id="loginBtnText">Login</span>
+    <span id="loginBtnSpinner" class="sr-only" aria-hidden="true"></span>
+  </button>
+</form>
+
+<script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>
